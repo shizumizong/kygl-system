@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kygl-backend"
+version = "1.0.0"
+description = "科研项目管理系统后端（基于 flask-teach 分层结构实现，项目1：前后端分离的 Web 应用系统）"
+readme = "../README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=2.3,<3.1",
+    "sqlalchemy>=2.0,<2.1",
+    "pymysql>=1.1,<2",
+    "waitress>=3.0,<4",
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.3,<3",
+    "pyjwt>=2.8,<3",
+    "cryptography>=42",
+    "greenlet>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+kygl-prod = "main:entry_point"
+kygl-dev = "main:development_entry_point"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["apps*", "config*", "db*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

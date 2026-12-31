@@ -1,0 +1,225 @@
+:root {
+  --primary: #3556e8;
+  --primary-deep: #2743c4;
+  --primary-soft: #eef2ff;
+  --ink: #1f2a44;
+  --ink-2: #4a5878;
+  --ink-3: #8692ad;
+  --line: #e8ecf5;
+  --bg: #f3f5fb;
+  --card: #ffffff;
+  --sidebar-from: #101c3a;
+  --sidebar-to: #182c58;
+  --success: #12b76a;
+  --warning: #f79009;
+  --danger: #f04438;
+  --radius: 14px;
+
+  --el-color-primary: #3556e8;
+  --el-color-primary-light-3: #6a82f0;
+  --el-color-primary-light-5: #94a5f5;
+  --el-color-primary-light-7: #bfc9fa;
+  --el-color-primary-light-8: #d5dcfc;
+  --el-color-primary-light-9: #eef2ff;
+  --el-color-primary-dark-2: #2743c4;
+  --el-border-radius-base: 8px;
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* 通用页面结构 */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.page-head p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(24, 44, 88, 0.04);
+}
+
+.panel-pad {
+  padding: 18px 20px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.panel-title small {
+  font-weight: 400;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.filter-bar .el-input,
+.filter-bar .el-select {
+  width: 200px;
+}
+
+.filter-bar .grow {
+  flex: 1;
+}
+
+.table-panel {
+  padding: 6px 20px 18px;
+}
+
+.table-panel .el-table {
+  --el-table-header-bg-color: #f7f9fd;
+  --el-table-border-color: #eef1f8;
+  --el-table-header-text-color: #5b6785;
+  border-radius: 10px;
+}
+
+.table-panel .el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 12px 0;
+}
+
+.table-panel .el-table .cell {
+  white-space: nowrap;
+}
+
+.table-panel .el-table td.el-table__cell {
+  padding: 11px 0;
+}
+
+.pagination-wrap {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+}
+
+/* 状态/类别标签 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill.status-ongoing { color: #2743c4; background: #eef2ff; }
+.pill.status-done { color: #067647; background: #e8f8f0; }
+.pill.status-delay { color: #b54708; background: #fff4e5; }
+.pill.status-stop { color: #b42318; background: #feeceb; }
+
+.pill.cat-national { color: #b42318; background: #feeceb; }
+.pill.cat-provincial { color: #b54708; background: #fff4e5; }
+.pill.cat-horizontal { color: #175cd3; background: #eaf2ff; }
+.pill.cat-school { color: #067647; background: #e8f8f0; }
+.pill.cat-default { color: #475467; background: #f2f4f7; }
+
+/* 主按钮微调 */
+.el-button--primary {
+  --el-button-bg-color: #3556e8;
+  --el-button-border-color: #3556e8;
+  --el-button-hover-bg-color: #4a67ee;
+  --el-button-hover-border-color: #4a67ee;
+  --el-button-active-bg-color: #2743c4;
+  --el-button-active-border-color: #2743c4;
+  box-shadow: 0 4px 12px rgba(53, 86, 232, 0.22);
+}
+
+.el-button--primary.is-plain,
+.el-button--primary.is-link,
+.el-button--primary.is-text {
+  box-shadow: none;
+}
+
+.el-dialog {
+  border-radius: 16px;
+}
+
+.el-dialog__header {
+  padding-bottom: 12px;
+}
+
+.el-dialog__title {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: 8px;
+}
+
+.el-card {
+  border-radius: var(--radius);
+}
