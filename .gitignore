@@ -1,0 +1,20 @@
+# 依赖与构建产物
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 本地运行数据
+backend/uploads/*
+!backend/uploads/.gitkeep
+tools/mysql-data/
+tools/mysql-8.0.46-winx64/
+test_upload.pdf
+
+# 环境变量（含密钥与数据库口令）
+backend/.env
+.env
+backend/logs/
+backend/uploads/attachments/
